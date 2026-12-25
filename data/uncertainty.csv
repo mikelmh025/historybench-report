@@ -1,0 +1,8 @@
+comparison,brier,gain_pct,low_pct,high_pct,role
+calibrate,0.20644404,11.0987,6.1146,16.1957,primary
+fixed,0.18410509,0.3116,-0.2748,0.8261,primary
+random,0.1818062,-0.9489,-2.1667,0.2904,reference
+refit,0.18470161,0.6336,-10.3835,12.3349,primary
+select,0.18844118,2.6055,-1.8983,7.069,primary
+enum1,0.18023471,-1.8291,-6.5318,2.9811,retrospective
+enum2,0.17592136,-4.3258,-7.282,-1.4615,retrospective

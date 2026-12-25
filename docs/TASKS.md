@@ -1,6 +1,6 @@
 # HistoryBench task guide
 
-[Paper](HistoryBench.pdf) · [Historical readings](FRAMEWORKS.md) · [Source notes](SOURCES.md) · [Five reference models](baselines.csv)
+[Paper](../HistoryBench.pdf) · [Historical readings](FRAMEWORKS.md) · [Source notes](SOURCES.md) · [Five reference models](../data/baselines.csv)
 
 **The object being scored is a revision procedure.** Give it a starting model, inputs, development records and a proposal budget. It returns a model. Compare its forecasts with the observed answers for groups excluded from fitting and selection. The score cannot tell whether the procedure represented the historian faithfully.
 
@@ -19,7 +19,7 @@ The readings were selected for illustration. We used three published studies wit
 
 A case has an identifier, a group used for splitting the data, six measurements and a binary outcome. For a test case the evaluator keeps the outcome hidden. A proposed model is a separate list of six switches. Each switch selects or omits the measurement in the same position. Each study has its own measurement definitions.
 
-![A fictional homeland and three model choices](encoding.png)
+![A fictional homeland and three model choices](../figures/encoding.png)
 
 In the example the input called Capital is zero because no capital is present. A zero in a model row instead means that the procedure ignores that input. The label is one because an event was recorded. All figures in this row are illustrative.
 
@@ -56,17 +56,31 @@ In each list below, the first two measurements form the starting model, the next
 
 ## Scoring a new procedure
 
-1. Remove missing outcomes. Require at least 50 eligible rows, 12 groups and three observations in each of six folds. Assign whole groups from largest to smallest to the fold with the fewest rows. The archived implementation uses deterministic tie-breaking. Recreating identical assignments requires the same grouped inputs and ordering.
+1. Remove missing outcomes. Require at least 50 eligible rows, 12 groups and three observations in each of six folds. Assign whole groups from largest to smallest to the fold with the fewest rows. Break ties between groups by ascending SHA-256 of the UTF-8 string `HB22|task|group` with the archived task and group identifiers. Break tied fold sizes by lower index. The task identifiers in table order are `ajr`, `partition` and `mistrust`. Their group identifiers depend on preprocessing. The aggregate tables alone cannot recover membership.
 2. Rotate the test fold through the six folds. In cyclic order the next fold selects the model, the one after selects the search strategy, and the other three supply the fitting observations. Never fit ranks or coefficients using test data.
 3. Rank each measurement using the fraction of fitting values below it plus half of ties. Center at one half, apply the sign and average the selected inputs. Use the shared nonnegative slope and smoothed event rate in Appendix B. An empty selection uses the rate alone. The fitted probability is bounded between 0.01 and 0.99.
 4. In the three-task program experiment, each strategy evaluates a start and ten different alternatives. Each search over strategies also evaluates a start and ten alternatives. A proposal must strictly improve the selection loss after rounding to twelve decimals. Keep earlier choices on ties.
 5. For each test row compute squared error between its probability and the zero or one outcome. Average over 32 matched orders, then rows within each task. Give each task one third of the final mean. Report each task separately. Lower is better.
 
-[Table 3 results](baselines.csv) give mean Brier losses to six decimals. The paper multiplies by 100 for display. The reference models use the fitting rate alone, the initial pair, the rival pair, development selection from those three and all inputs, or ridge regression with six independently fitted weights. Table 4 instead compares procedures by setting the fixed procedure to 100. The two scales have different denominators.
+[Table 3 results](../data/baselines.csv) give mean Brier losses to six decimals. The paper multiplies by 100 for display. The reference models use the fitting rate alone, the initial pair, the rival pair, development selection from those three and all inputs, or ridge regression with six independently fitted weights. Table 4 uses the same scale and displays two decimals to keep small differences visible. Relative gains in Figure 10 use the full-precision mean loss of each comparator as denominator.
+
+## Reconstructing the comparison
+
+The [paper](../HistoryBench.pdf) gives the fitted slope and clipping rule in Appendix B. Mask positions in the diagrams follow the order in Table 2, first input on the left. The corresponding integer ID gives the first input weight 1, then 2, 4, 8, 16 and 32. Thus the starting pair has ID 3. The model selector tries the starting pair, rival, rate and full set in that order for ties.
+
+**Two levels.** Every inner search starts at mask 3. Every outer search starts at strategy 0, with all six switches off. In either space, rank only untried candidates. Prefer Hamming distance closest to one from the start. The first two switches change the center to the incumbent and the preferred distance to two. The next three switches break ties by higher accumulated credit, higher minimum distance from prior candidates, and fewer active bits, in that order. When the final switch is on, every third new proposal uses the first remaining candidate in the predetermined order instead.
+
+**Credit.** For each trial, subtract its loss from the previous incumbent loss and divide by the number of changed bits. Add this amount to the credit for each bit switched on and subtract it for each bit switched off. Sum credits over the active bits of a prospective candidate. A strictly better trial becomes the incumbent. Credit is recalculated from the current search history. The initial all-off strategy uses none of these optional tie-breakers.
+
+**Order.** To break remaining ties, sort candidate integers 0 through 63 by ascending SHA-256 digest of the UTF-8 string `HB22|task|fold|order|level|candidate`. Use unpadded decimal indices, folds 0–5, orders 0–31 and levels `inner` or `outer`. Every inner search within an order shares the same permutation. Fixed proposals always use strategy 0 at the outer level. Recursive proposals use the best strategy so far. Shuffled proposals follow the outer permutation without replacement. All contenders start from the same strategy and retain the best development choice.
+
+**Precision.** The recorded implementation rounds development losses to twelve decimal places, then uses ordinary Python floats for credit accumulation. A diagnostic replay under Python 3.12.16 and NumPy 2.3.5 with NumPy scalar losses changed some tie-sensitive paths. All final model IDs in the three main tasks were unchanged. The original arithmetic reproduced the saved query sequences.
+
+**Decision rule.** Require lower loss on each task against each of four controls and positive lower endpoints for the four mean improvements. Fixed proposals, the starting pair, the four-model selector and ridge are the four controls. Shuffling is a reference. Only the first of the four controls matches the two-level proposal budget. The uncertainty calculation and the two post hoc exhaustive selectors appear in the [data guide](../data/README.md).
 
 ## Reading the diagnostic table
 
-[diagnostics.csv](diagnostics.csv) reports five groupings of three datasets. The first three rows use the main grouping for each task. The last two hold out countries instead. They reuse the outcomes and must never be added to the sample size.
+[diagnostics.csv](../data/diagnostics.csv) reports five groupings of three datasets. The first three rows use the main grouping for each task. The last two hold out countries instead. They reuse the outcomes and must never be added to the sample size.
 
 | Columns | Definition |
 |---|---|
@@ -82,7 +96,7 @@ To reproduce the weight check, compare each stored starting probability with the
 
 ## Tests beyond the three tasks
 
-- **Trust across time.** We linked unique names within countries after normalization. Of 128 groups, 78 were eligible in Round 5. One exercise scored the earlier forecasts unchanged. The agent exercise added earlier trust as a seventh input and trained on Round 3 to Round 5. It held out countries and removed shared ancestry during fitting. The selected model used updated Round 5 trust to forecast Rounds 9 and 10 separately. The 64 and 65 test groups overlap in 61 groups. See Figure 11 and [replay data](trust-replay.csv).
+- **Trust across time.** We linked unique names within countries after normalization. Of 128 groups, 78 were eligible in Round 5. One exercise scored the earlier forecasts unchanged. The agent exercise added earlier trust as a seventh input and trained on Round 3 to Round 5. It held out countries and removed shared ancestry during fitting. The selected model used updated Round 5 trust to forecast Rounds 9 and 10 separately. The 64 and 65 test groups overlap in 61 groups. See Figure 12 and [replay data](../data/trust-replay.csv).
 - **Fertility.** Using [World Development Indicators](SOURCES.md#world-development-indicators), we predicted a decline of at least half a birth per woman in ten years. Development used 1980–90. Tests covered the next three decades. Appendix B gives the seven inputs, fitting rule and coverage. This extension scores a different outcome.
 
 ## What to report when extending the benchmark

@@ -71,4 +71,4 @@ The 36 historical readings consist of one motivating book, three scored studies 
 - [Ages 0--14](https://data.worldbank.org/indicator/SP.POP.0014.TO.ZS)
 - [Population](https://data.worldbank.org/indicator/SP.POP.TOTL)
 
-See the [report](HistoryBench.pdf) for the full bibliography, measurement details, source terms and the distinction between reading notes and quantitative evidence.
+See the [report](../HistoryBench.pdf) for the full bibliography, measurement details, source terms and the distinction between reading notes and quantitative evidence.
