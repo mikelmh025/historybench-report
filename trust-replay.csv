@@ -1,0 +1,67 @@
+reference_pair,information,proposals_seen,development_brier,round_9_brier,round_10_brier
+Earlier trust and ancestral exposure,No interim scores,0,0.1622136045,0.1294215120,0.1898212077
+Earlier trust and ancestral exposure,No interim scores,1,0.1622136045,0.1294215120,0.1898212077
+Earlier trust and ancestral exposure,No interim scores,2,0.1622136045,0.1294215120,0.1898212077
+Earlier trust and ancestral exposure,No interim scores,3,0.1587338424,0.1247184425,0.1825384663
+Earlier trust and ancestral exposure,No interim scores,4,0.1525189403,0.1276936329,0.1881576296
+Earlier trust and ancestral exposure,No interim scores,5,0.1525189403,0.1276936329,0.1881576296
+Earlier trust and ancestral exposure,No interim scores,6,0.1525189403,0.1276936329,0.1881576296
+Earlier trust and ancestral exposure,No interim scores,7,0.1525189403,0.1276936329,0.1881576296
+Earlier trust and ancestral exposure,No interim scores,8,0.1525189403,0.1276936329,0.1881576296
+Earlier trust and ancestral exposure,No interim scores,9,0.1525189403,0.1276936329,0.1881576296
+Earlier trust and ancestral exposure,No interim scores,10,0.1525189403,0.1276936329,0.1881576296
+Earlier trust and ancestral exposure,Scores after each proposal,0,0.1622136045,0.1294215120,0.1898212077
+Earlier trust and ancestral exposure,Scores after each proposal,1,0.1617745562,0.1298867516,0.1894360637
+Earlier trust and ancestral exposure,Scores after each proposal,2,0.1610774344,0.1287913783,0.1909409178
+Earlier trust and ancestral exposure,Scores after each proposal,3,0.1610774344,0.1287913783,0.1909409178
+Earlier trust and ancestral exposure,Scores after each proposal,4,0.1610774344,0.1287913783,0.1909409178
+Earlier trust and ancestral exposure,Scores after each proposal,5,0.1610774344,0.1287913783,0.1909409178
+Earlier trust and ancestral exposure,Scores after each proposal,6,0.1610774344,0.1287913783,0.1909409178
+Earlier trust and ancestral exposure,Scores after each proposal,7,0.1610774344,0.1287913783,0.1909409178
+Earlier trust and ancestral exposure,Scores after each proposal,8,0.1580969038,0.1274296809,0.1862248503
+Earlier trust and ancestral exposure,Scores after each proposal,9,0.1580969038,0.1274296809,0.1862248503
+Earlier trust and ancestral exposure,Scores after each proposal,10,0.1580969038,0.1274296809,0.1862248503
+Coast distance and urban share,No interim scores,0,0.1622136045,0.1294215120,0.1898212077
+Coast distance and urban share,No interim scores,1,0.1622136045,0.1294215120,0.1898212077
+Coast distance and urban share,No interim scores,2,0.1622136045,0.1294215120,0.1898212077
+Coast distance and urban share,No interim scores,3,0.1587338424,0.1247184425,0.1825384663
+Coast distance and urban share,No interim scores,4,0.1525189403,0.1276936329,0.1881576296
+Coast distance and urban share,No interim scores,5,0.1525189403,0.1276936329,0.1881576296
+Coast distance and urban share,No interim scores,6,0.1525189403,0.1276936329,0.1881576296
+Coast distance and urban share,No interim scores,7,0.1525189403,0.1276936329,0.1881576296
+Coast distance and urban share,No interim scores,8,0.1362588604,0.1166968122,0.1875298091
+Coast distance and urban share,No interim scores,9,0.1362588604,0.1166968122,0.1875298091
+Coast distance and urban share,No interim scores,10,0.1362588604,0.1166968122,0.1875298091
+Coast distance and urban share,Scores after each proposal,0,0.1622136045,0.1294215120,0.1898212077
+Coast distance and urban share,Scores after each proposal,1,0.1622136045,0.1294215120,0.1898212077
+Coast distance and urban share,Scores after each proposal,2,0.1622136045,0.1294215120,0.1898212077
+Coast distance and urban share,Scores after each proposal,3,0.1622136045,0.1294215120,0.1898212077
+Coast distance and urban share,Scores after each proposal,4,0.1587338424,0.1247184425,0.1825384663
+Coast distance and urban share,Scores after each proposal,5,0.1587338424,0.1247184425,0.1825384663
+Coast distance and urban share,Scores after each proposal,6,0.1587338424,0.1247184425,0.1825384663
+Coast distance and urban share,Scores after each proposal,7,0.1587338424,0.1247184425,0.1825384663
+Coast distance and urban share,Scores after each proposal,8,0.1587338424,0.1247184425,0.1825384663
+Coast distance and urban share,Scores after each proposal,9,0.1587338424,0.1247184425,0.1825384663
+Coast distance and urban share,Scores after each proposal,10,0.1587338424,0.1247184425,0.1825384663
+Diversity and own-group share,No interim scores,0,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,1,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,2,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,3,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,4,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,5,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,6,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,7,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,8,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,9,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,No interim scores,10,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,Scores after each proposal,0,0.1528158419,0.1287283082,0.1873802567
+Diversity and own-group share,Scores after each proposal,1,0.1525189403,0.1276936329,0.1881576296
+Diversity and own-group share,Scores after each proposal,2,0.1525189403,0.1276936329,0.1881576296
+Diversity and own-group share,Scores after each proposal,3,0.1522685685,0.1276370509,0.1881481940
+Diversity and own-group share,Scores after each proposal,4,0.1522685685,0.1276370509,0.1881481940
+Diversity and own-group share,Scores after each proposal,5,0.1507018636,0.1274449691,0.1888167754
+Diversity and own-group share,Scores after each proposal,6,0.1507018636,0.1274449691,0.1888167754
+Diversity and own-group share,Scores after each proposal,7,0.1507018636,0.1274449691,0.1888167754
+Diversity and own-group share,Scores after each proposal,8,0.1507018636,0.1274449691,0.1888167754
+Diversity and own-group share,Scores after each proposal,9,0.1507018636,0.1274449691,0.1888167754
+Diversity and own-group share,Scores after each proposal,10,0.1507018636,0.1274449691,0.1888167754
