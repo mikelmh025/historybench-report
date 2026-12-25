@@ -38,7 +38,7 @@ This release documents the benchmark design and what happened when we ran it. Th
 
 [Download the 66 rows](trust-replay.csv) and open them in any spreadsheet. No model access is needed.
 
-1. Filter `proposals_seen` to 7. This leaves three starts for each information condition.
+1. Filter `proposals_seen` to 7. This leaves three sessions per condition. The first two reference pairs both yielded the same starting model.
 2. Average `round_9_brier` separately for each condition. Lower means better forecasts. Divide the difference (without scores minus with scores) by the average without scores. Express the result as a percentage.
 3. Switch to step 8. The finding changes, even though every agent gets one more try.
 
@@ -99,11 +99,11 @@ Our clearest lesson was to give the alternative method the same number of chance
 
 ## A follow-up for your own agent
 
-Does seeing scores too early narrow exploration? Randomly assign sessions to immediate feedback, feedback after five ideas or no interim scores. Match the starting point, evaluation count and inference budget. Use the same selector in every condition. Before seeing any test answers, choose the endpoint and record what counts as a meaningful gain. Track both how many distinct ideas were tried and how well the selected model predicts new cases. A wider search can still make worse predictions.
+Does seeing scores too early narrow exploration? Randomly assign sessions to immediate feedback, feedback after five ideas or no interim scores. Match the starting point, evaluation count and inference budget. Use the same selector in every condition. Choose a fresh test outcome that no procedure has been scored on. Before seeing any test answers, choose the endpoint and record what counts as a meaningful gain. Track both how many distinct ideas were tried and how well the selected model predicts new cases. A wider search can still make worse predictions.
 
 ## Reading the two tables
 
-**[Trust replay](trust-replay.csv)** contains six sessions, each with the start (step 0) and ten successive selections. The reference pair identifies the shared starting comparison. Each loss is a group average for the model selected on earlier data up to that point. Lower is better. The development score drives selection. The later survey scores are for retrospective analysis only. These are aggregate results without individual respondents, formulas or session transcripts.
+**[Trust replay](trust-replay.csv)** contains six sessions, each with the start (step 0) and ten successive selections. The reference pair identifies a matched pair of sessions. The selector could start from the reference or the simpler model. Each loss is a group average for the model selected on earlier data up to that point. Lower is better. The development score drives selection. The later survey scores are for retrospective analysis only. These are aggregate results without individual respondents, formulas or session transcripts.
 
 **[Study summary](results.csv)** covers the four agent experiments.
 
