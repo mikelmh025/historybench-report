@@ -24,11 +24,15 @@ configs:
 
 **If an AI gets ten chances to improve a prediction, does it help to show it the score after each try?**
 
-Minghao Liu · December 2026 · [Read the paper](HistoryBench.pdf) · **[Replay six searches in a spreadsheet](trust-replay.csv)** · [Eight comparisons](results.csv)
+Minghao Liu · December 2026 · [Read the paper](HistoryBench.pdf) · [Sources and reading notes](SOURCES.md) · **[Replay six searches in a spreadsheet](trust-replay.csv)** · [Eight comparisons](results.csv)
 
 HistoryBench is a set of historical prediction tasks for testing **how a model gets revised**. Give two systems the same starting model and the same number of attempts. Let one see how its ideas perform on earlier data. Let the other propose ideas without those scores. Give both the same chance to select their best idea. Then score their predictions on held-out cases.
 
 This release documents the benchmark design and what happened when we ran it. The two tables contain aggregate scores. Running a new system on these tasks also requires the evaluation software and access to the original datasets.
+
+**The result is mostly negative for the kind of self-improvement we tested.** None of the four agent studies passed all its planned checks. The program that revised its own search strategy also fell short. A few comparisons favored feedback, but the advantage did not consistently survive a change of baseline, sample or period.
+
+The reward only measures prediction error. A system can improve its historical explanation without moving that number. The tasks and comparison rules can still be used to test a new way of revising models, provided the test outcomes are fresh.
 
 ## Try changing just one thing
 
@@ -85,7 +89,7 @@ Each dot is a real proposal. Read each panel from left to right. The agent with 
 
 Longer bars mean more improvement over the starting model. Each bar averages three sessions. In survey Round 9, the agent without scores did better. In Round 10, the agent with scores did better, but removing one country could reverse that advantage. The two surveys shared 61 groups.
 
-We also tested fertility decline with World Bank data, this time giving each agent the same ten pairs of variables. The effect of showing scores changed direction across decades. None of the four agent experiments met all its planned criteria.
+We also tested fertility decline with World Bank data, this time giving each agent the same ten pairs of variables. Which method performed better changed across decades.
 
 ## What did we learn about recursive self-improvement?
 
@@ -117,4 +121,4 @@ AI agents designed the experiments, implemented the evaluation, analyzed and che
 
 ## License
 
-The original report and aggregate results table are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Underlying sources retain their own terms.
+The original report and aggregate results tables are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Underlying sources retain their own terms.
