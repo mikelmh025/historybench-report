@@ -1,9 +1,9 @@
-task,comparison,test_period,start_minus_feedback,blind_minus_feedback
-Neighbor trust,One batch of feedback,Round 9,-0.000139,-0.001547
-Neighbor trust,One batch of feedback,Round 10,-0.000613,-0.005916
-Neighbor trust,Feedback after each proposal,Round 9,0.002659,-0.002158
-Neighbor trust,Feedback after each proposal,Round 10,0.003148,0.001829
-Fertility decline,Same input pairs,1990-2000,0.008407,-0.003287
-Fertility decline,Same input pairs,2000-2010,-0.001275,0.004214
-Fertility decline,Same input pairs,2010-2020,0.003586,0.000196
-Fertility decline,Repeated sessions with the same pairs,Mean of three decades,0.002243,-0.001160
+task,comparison,test_period,start_minus_feedback,blind_minus_feedback,without_scores_brier,feedback_gain_pct
+Neighbor trust,One batch of feedback,Round 9,-0.000139,-0.001547,0.127905,-1.2095
+Neighbor trust,One batch of feedback,Round 10,-0.000613,-0.005916,0.188422,-3.1398
+Neighbor trust,Feedback after each proposal,Round 9,0.002659,-0.002158,0.124373,-1.7351
+Neighbor trust,Feedback after each proposal,Round 10,0.003148,0.001829,0.187689,0.9745
+Fertility decline,Same input pairs,1990-2000,0.008407,-0.003287,0.184764,-1.779
+Fertility decline,Same input pairs,2000-2010,-0.001275,0.004214,0.190438,2.2128
+Fertility decline,Same input pairs,2010-2020,0.003586,0.000196,0.126677,0.1547
+Fertility decline,Repeated sessions with the same pairs,Mean of three decades,0.002243,-0.001160,0.167064,-0.6943

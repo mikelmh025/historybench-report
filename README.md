@@ -32,15 +32,22 @@ This release documents the benchmark design and what happened when we ran it. Th
 
 ## Try changing just one thing
 
-**Stop reading the search at proposal seven, then reveal proposal eight.** At seven, feedback leads on both later surveys. At eight, one ranking flips. The agents never see either survey score.
+**Stop reading the search at proposal seven, then reveal proposal eight.** At seven, feedback leads on both later surveys. At eight, one ranking flips. The agents never see either later survey score.
 
 ![The gain from feedback switches from positive to negative on Round 9 after the eighth proposal. Round 10 remains positive.](replay.png)
 
 [Download the 66 rows](trust-replay.csv) and open them in any spreadsheet. No model access is needed.
 
 1. Filter `proposals_seen` to 7. This leaves three starts for each information condition.
-2. Average `round_9_brier` separately for the two conditions. Subtract the average with scores from the average without. The difference should be **+0.001054**.
-3. Switch to 8. The difference becomes **−0.002158**. Repeat for `round_10_brier` and both differences stay positive.
+2. Average `round_9_brier` separately for each condition. Lower means better forecasts. Divide the difference (without scores minus with scores) by the average without scores. Express the result as a percentage.
+3. Switch to step 8. The finding changes, even though every agent gets one more try.
+
+| How much error did feedback remove? | After 7 proposals | After 8 | After 10 |
+|---|---:|---:|---:|
+| Survey Round 9 | +0.8% | −1.7% | −1.7% |
+| Survey Round 10 | +0.2% | +1.0% | +1.0% |
+
+A negative number means feedback increased error. These percentages compare average squared probability errors across groups. They cannot be read as the percentage of people predicted correctly.
 
 The experiment specified ten proposals. We picked this illustration after inspecting the curves. The agents planned for ten attempts, so this replay cannot tell us how they would behave with a budget of seven. Choosing the best stopping point from the test answers would compromise the evaluation.
 
@@ -84,7 +91,9 @@ We also tested fertility decline with World Bank data, this time giving each age
 
 Writing a new prediction formula and rewriting the strategy that proposes formulas are different experiments. In the second experiment a small program could use its best search strategy so far to propose its successor.
 
-Across the three historical tasks, that program reduced mean prediction error by **0.013934** compared with its starting strategy. The advantage shrank to **0.000574** against fixed proposals. A shuffled order scored better. On 78 groups linked to a later trust survey, recursive search did beat fixed proposals after every single-country deletion. Ridge regression still did better.
+Across the historical tasks the recursive program reduced mean forecast error by **7.1% relative to its starting strategy**. Against a fixed strategy with the same number of proposals the reduction was **0.3%**. A shuffled order did better.
+
+One exception is worth examining. On the 78 trust groups we could follow to a later survey, recursive search reduced error by 0.8% versus fixed proposals. Its lead survived every single-country deletion. Using each group's own earlier survey answers reduced error by 25.2% versus fixed proposals. That much larger advantage required access to a measurement the other systems did not have.
 
 Our clearest lesson was to give the alternative method the same number of chances. A second lesson was to count how many decisions a score can actually change. In one search, the first four results already determined the remaining six proposals. Appendix C explains why.
 
@@ -98,13 +107,13 @@ Does seeing scores too early narrow exploration? Randomly assign sessions to imm
 
 **[Study summary](results.csv)** covers the four agent experiments.
 
-Each row corresponds to one comparison in Figure 8. The first three fields identify the task, search design and test period. The last two fields subtract the feedback model's Brier loss from the starting loss (`start_minus_feedback`) or the loss of the same-budget search without scores (`blind_minus_feedback`). Positive values favor feedback. Multiply by 1,000 for the chart. The last row averages three decades. Rows overlap and cannot be counted as eight independent trials.
+Each row corresponds to one comparison in Figure 8. The first three fields identify the task, design and test period. Two columns report differences in Brier loss versus the start and the search without interim scores. The final columns give the loss without scores and the relative error reduction from feedback. The figure uses `feedback_gain_pct`, rounded to one decimal. The last row averages three decades. Rows overlap.
 
-The report details outcome reuse, uncertainty, data sources and limitations. The release excludes code, raw data, respondent records, per-group predictions and private logs. No independent historical expert review or endorsement from source authors is claimed.
+The report discusses prior exposure to the outcomes and sources of uncertainty. This release excludes code, raw data, respondent records, group predictions and private logs. No independent historical expert review or endorsement from source authors is claimed.
 
 ## Authorship and AI use
 
-Minghao Liu is the sole human author and takes responsibility for the report. He proposed the initial question, occasionally suggested directions when the research stalled, and decided when to bring the project to a close. **OpenAI Codex carried out most of the research**, including design, implementation, analysis, verification and writing. Claude contributed substantially to later experiments, counterexamples and review. Liu estimates that AI systems performed **over 99% of the work**. This is his retrospective estimate without time tracking.
+Minghao Liu is the sole human author and takes responsibility for the report. He proposed the initial question, occasionally suggested directions when the research stalled, and decided when to bring the project to a close. **AI agents carried out most of the research**, including design, implementation, analysis, critical review, verification and writing. Liu estimates that AI systems performed **over 99% of the work**. This is his retrospective estimate without time tracking.
 
 ## License
 
