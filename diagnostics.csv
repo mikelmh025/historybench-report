@@ -1,0 +1,6 @@
+task,grouping,rows,positives,split_groups,zero_slope_folds,rows_matching_rate,rate_brier,start_brier,rival_brier,recursive_brier,fixed_brier,shuffled_brier,retain_both,retain_first,searches,rival_only,recursive_unique,fixed_unique,shuffled_unique,rival_plus_first_brier
+Protection,mortality,63,23,35,0,0,0.24477,0.212504,0.234727,0.213481,0.213136,0.215184,141,154,192,0,27.37,26.81,30.31,
+Events,family,1212,889,96,6,1212,0.197532,0.197532,0.143652,0.144506,0.146123,0.144152,0,11,192,167,32.83,28.89,34.37,0.150125
+Trust,ancestry,128,91,114,6,128,0.209296,0.209296,0.210746,0.192607,0.193057,0.186083,13,14,192,0,30.6,27.61,32.55,
+Events,country,1212,889,49,6,1212,0.200312,0.200312,0.145045,0.149551,0.150303,0.148837,1,3,192,130,31.86,28.51,33.8,0.152712
+Trust,country,128,91,16,4,84,0.222579,0.223801,0.228212,0.190736,0.196115,0.186065,10,20,192,0,31.65,28.21,33.81,

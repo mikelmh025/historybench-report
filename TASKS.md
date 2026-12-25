@@ -64,9 +64,25 @@ In each list below, the first two measurements form the starting model, the next
 
 [Table 3 results](baselines.csv) give mean Brier losses to six decimals. The paper multiplies by 100 for display. The reference models use the fitting rate alone, the initial pair, the rival pair, development selection from those three and all inputs, or ridge regression with six independently fitted weights. Table 4 instead compares procedures by setting the fixed procedure to 100. The two scales have different denominators.
 
+## Reading the diagnostic table
+
+[diagnostics.csv](diagnostics.csv) reports five groupings of three datasets. The first three rows use the main grouping for each task. The last two hold out countries instead. They reuse the outcomes and must never be added to the sample size.
+
+| Columns | Definition |
+|---|---|
+| task, grouping, rows, positives, split_groups | Task, unit held together, number of observations, outcomes equal to one and distinct groups. |
+| zero_slope_folds, rows_matching_rate | Number of rotations out of six in which the starting pair received zero weight, and number of test forecasts exactly equal to the fitting rate. Figure 8 displays the complementary count of changed forecasts. |
+| rate_brier, start_brier, rival_brier | Unscaled Brier losses of the fitting rate, starting pair and rival. |
+| recursive_brier, fixed_brier, shuffled_brier | Unscaled losses after matched searches. Average loss over 32 proposal orders per row before averaging rows. |
+| retain_both, retain_first, searches, rival_only | Counts of recursive searches keeping both initial inputs, keeping the first (including both), total searches and searches keeping exactly the rival pair. Six rotations times 32 orders gives 192 searches per row. |
+| recursive_unique, fixed_unique, shuffled_unique | Mean number of distinct model subsets evaluated in 121 slots per search. Different subsets can predict the same probabilities. |
+| rival_plus_first_brier | Retrospective event comparison only. Select partition, population and area in that order of inclusion in the six fields (mask 101100). Use their equally weighted ranks and the original common slope fitting rule. Blanks mean the contrast was not reported. |
+
+To reproduce the weight check, compare each stored starting probability with the rate for that rotation before rounding. Count distinct selected subsets per search across all eleven strategies. The grouping sensitivity was planned. The exact-match counts and three-input comparison were examined after scoring. No new model proposals or independent observations entered these checks.
+
 ## Tests beyond the three tasks
 
-- **Trust across time.** We linked unique names within countries after normalization. Of 128 groups, 78 were eligible in Round 5. One exercise scored the earlier forecasts unchanged. The agent exercise added earlier trust as a seventh input and trained on Round 3 to Round 5. It held out countries and removed shared ancestry during fitting. The selected model used updated Round 5 trust to forecast Rounds 9 and 10 separately. The 64 and 65 test groups overlap in 61 groups. See Figure 9 and [replay data](trust-replay.csv).
+- **Trust across time.** We linked unique names within countries after normalization. Of 128 groups, 78 were eligible in Round 5. One exercise scored the earlier forecasts unchanged. The agent exercise added earlier trust as a seventh input and trained on Round 3 to Round 5. It held out countries and removed shared ancestry during fitting. The selected model used updated Round 5 trust to forecast Rounds 9 and 10 separately. The 64 and 65 test groups overlap in 61 groups. See Figure 11 and [replay data](trust-replay.csv).
 - **Fertility.** Using [World Development Indicators](SOURCES.md#world-development-indicators), we predicted a decline of at least half a birth per woman in ten years. Development used 1980–90. Tests covered the next three decades. Appendix B gives the seven inputs, fitting rule and coverage. This extension scores a different outcome.
 
 ## What to report when extending the benchmark

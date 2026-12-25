@@ -22,23 +22,45 @@ configs:
   data_files:
   - split: baselines
     path: baselines.csv
+- config_name: diagnostics
+  data_files:
+  - split: diagnostics
+    path: diagnostics.csv
 ---
 
-# HistoryBench: From Historical Arguments to a Benchmark for Model Revision
+# HistoryBench: What Survives When Historical Arguments Become Predictive Models?
 
-**How do you turn a claim from a history book into a prediction that can be wrong?**
+Minghao Liu · December 2026 · [Paper](HistoryBench.pdf) · [Task guide](TASKS.md) · [36 readings](FRAMEWORKS.md) · [Sources](SOURCES.md) · [Diagnostics](diagnostics.csv)
 
-Minghao Liu · December 2026 · [Paper](HistoryBench.pdf) · [Task guide](TASKS.md) · [36 readings and their rules](FRAMEWORKS.md) · [Sources](SOURCES.md)
+**A search can improve a forecast by discarding the historical argument that inspired it.** Consider a study of borders and conflict. We asked a narrower question. Which regions had at least one recorded event? In 167 of 192 recursive searches the final predictor used population and area alone. Moving a border in that model would make no difference if size stayed the same.
 
-HistoryBench compares ways to revise predictive models inspired by historical research. We document the interpretation behind each rule and the decisions that turn a historical question into a measurable one.
+![Mean Brier loss times 100 for 1,212 regions. Rate alone and the starting partition pair each score 19.8. Population and area score 14.4.](opener.png)
 
-![36 readings and three scored tasks with their units and outcome definitions](benchmark.png)
+We trace the decisions between a written argument and a prediction. The **36 readings** document how to encode a claim and how to handle missing evidence. The **three prediction tasks** use replication materials from three of those studies. They contain 1,403 observations. The original rules were unresolved in all three cases. We changed the questions to make them measurable. No score ranks the authors.
 
-**Start with a question.** If a border divides a historical homeland, does that help predict where conflict will be recorded? More populous places may simply have more chances to record an event. HistoryBench lets a researcher test a model suggested by the historical account against a model that just uses population and area.
+The paper works through a passage on pages 3–4, constructs the tasks on pages 7–9 and checks the models on pages 10–12. Pages 13–15 report a mostly negative result for recursive search and discuss what a better test would require. The later survey and agent studies are in Appendix C.
 
-The public materials include the benchmark design, historical interpretations and aggregate results. Running a new system also requires the original data and evaluation software, which are outside this release.
+The release includes descriptions and aggregate results. Evaluating a new system also requires the original data and evaluation software, outside this release.
 
-## 1. Choose the claim and the time of the prediction
+## 1. From a book to a rule
+
+In [The Magistrate’s Tael, pp. 132–133](https://publishing.cdlib.org/ucpressebooks/public/book/the-magistrate-s-tael-rationalizing-fiscal-reform-in-eighteenth-century-ch-ing-china.html), Madeleine Zelin links advance budgeting in Shanxi to dependable revenue and knowledge of past spending. We ask how a computer could apply that idea to another province about to plan its budget.
+
+![What the book describes, our variable names, and which answer must remain hidden](phrases.png)
+
+**We made three choices.** We treated a review of past bills as evidence of accurate cost information, required both reliable receipts and a review, and allowed the loss of spending authority to block the inference. The review is an imperfect proxy. A careful review might still miss expenses.
+
+The program sees the answers researchers recorded. It does not infer them from the book. In words, these are the instructions on page 4 of the paper.
+
+1. If either premise fails or the governor lost spending authority, the rule is outside its scope.
+2. Otherwise, if any input is missing, leave the claim unresolved.
+3. Otherwise, predict that budgeting in advance becomes more likely.
+
+Change the last field from false to unknown and the Shanxi example becomes unresolved. No part of the rule says **how much** more likely. A numerical forecast requires another choice of estimator and comparison data. We had no suitable series of provincial budgets. The frequencies on page 4 are invented.
+
+### Which facts can the model see?
+
+In our [reading of Su Xun](FRAMEWORKS.md), the record says Wei surrendered territory for peace. It does not settle whether Qin returned enough territory to offset that loss. Knowing that Wei lost cities the next year cannot fill in that missing detail. Our rule gives no answer.
 
 ![Two questions about Han and Chu have different cutoffs for the same evidence](han.png)
 
@@ -96,7 +118,17 @@ Each candidate predicts a probability before the test answer is revealed. We squ
 
 [Download the five reference scores by task](baselines.csv). As in Table 3 of the paper, the table above multiplies mean squared error by 100. Values are not percentages of wrong answers.
 
-**A challenge for another method.** On the events task, population and area alone beat the two partition variables. Does partition add any information once size is held fixed? Compare models with and without partition using otherwise identical inputs. Use fresh cases to assess whether the result transfers.
+### When does a model ignore its inputs?
+
+We checked the archived forecasts, one observation at a time. Our model fits a single nonnegative weight to the starting pair. When the fitted weight is zero the model can only return the smoothed rate from the fitting sample. That happened in all six rotations for both events and trust.
+
+![The starting variables move predictions on all 63 economies, none of the 1,212 event records and none of the 128 trust groups. Holding out countries changes the trust result.](zero.png)
+
+With entire countries held out, the trust model moved 44 of 128 forecasts away from the rate. Its loss rose slightly relative to that baseline. The events result persisted under both grouping rules.
+
+**A retrospective comparison.** Adding partition to population and area raised event loss from 14.4 to 15.0 when holding out ethnolinguistic families, and from 14.5 to 15.3 when holding out countries. Adding a variable also changes the weights on the other two. The comparison does not isolate a causal effect. A new test could freeze the size forecast and learn a separate correction using partition, then score it on fresh cases.
+
+[Download the diagnostics](diagnostics.csv) · [Read the column definitions](TASKS.md)
 
 ## 4. An application to recursive self-improvement
 
@@ -110,7 +142,7 @@ Across the historical tasks the recursive program reduced mean forecast error by
 
 One exception is worth examining. On the 78 trust groups we could follow to a later survey, recursive search reduced error by 0.8% versus fixed proposals. Its lead survived every single-country deletion. Using each group's own earlier survey answers reduced error by 25.2% versus fixed proposals. That much larger advantage required access to a measurement the other systems did not have.
 
-Our clearest lesson was to give the alternative method the same number of chances. A second lesson was to count how many decisions a score can actually change. In one search, the first four results already determined the remaining six proposals. Appendix C explains why.
+Our clearest lesson was to give the alternative method the same number of chances. A second lesson was to count how many decisions a score can actually change. In one search, the first four results already determined the remaining six proposals. Appendix D explains why.
 
 ## 5. A separate application to agent feedback
 
@@ -161,7 +193,7 @@ The experiment specified ten proposals. We picked this illustration after inspec
 
 ## Where the feedback loop ends
 
-A formula could earn a better score while leaving the historical question unanswered. In the borders task, 167 of 192 recursive searches selected population and area alone. A shuffled order did so 170 times. The searches reused six folds and 32 orders per fold. This observation came after scoring. To learn whether partition contributes information beyond size, we would need to keep size in both models and vary access to partition.
+A formula could earn a better score while leaving the historical question unanswered. In the borders task, 167 of 192 recursive searches selected population and area alone. A shuffled order did so 170 times. The searches reused six folds and 32 orders per fold. This observation came after scoring. The retrospective comparison above adds partition and refits the shared weight. A separate correction would allow the size forecast to stay fixed.
 
 Agents saw earlier errors in the feedback condition, but each proposal added only one term to the original formula. They could not accumulate terms, collect missing evidence or change our target. The program could change how it searched, yet each strategy started its model search afresh. We kept test answers out of both loops deliberately.
 
@@ -179,7 +211,7 @@ Does seeing scores too early narrow exploration? Randomly assign sessions to imm
 
 **[Study summary](results.csv)** covers the four agent experiments.
 
-Each row corresponds to one comparison in Figure 15. The first three fields identify the task, design and test period. Two columns report differences in Brier loss versus the start and the search without interim scores. The final columns give the loss without scores and the relative error reduction from feedback. The figure uses `feedback_gain_pct`, rounded to one decimal. The last row averages three decades. Rows overlap.
+Each row corresponds to one comparison in Figure 16. The first three fields identify the task, design and test period. Two columns report differences in Brier loss versus the start and the search without interim scores. The final columns give the loss without scores and the relative error reduction from feedback. The figure uses `feedback_gain_pct`, rounded to one decimal. The last row averages three decades. Rows overlap.
 
 The report discusses prior exposure to the outcomes and sources of uncertainty. This release excludes code, raw data, respondent records, group predictions and private logs. No independent historical expert review or endorsement from source authors is claimed.
 
