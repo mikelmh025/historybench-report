@@ -12,44 +12,69 @@ size_categories:
 configs:
 - config_name: default
   data_files:
-  - split: test
+  - split: summary
     path: results.csv
 ---
 
 # HistoryBench
 
-**Does iterative feedback improve historical models?**  
-Minghao Liu · Technical report · December 2026
+**If an AI gets ten chances to improve a prediction, does it help to show it the score after each try?**
 
-[Read the nine-page report](HistoryBench.pdf) · [Download the eight comparisons in Figure 2](results.csv)
+Minghao Liu · December 2026 · [Read the paper](HistoryBench.pdf) · [Eight aggregate comparisons](results.csv)
 
-A researcher gives an AI agent ten attempts to improve a prediction. The final model beats the starting rule. Would ten ideas written without seeing any interim scores have done just as well?
+HistoryBench is a set of historical prediction tasks for testing **how a model gets revised**. Give two systems the same starting model and the same number of attempts. Let one see how its ideas perform on earlier data. Let the other propose ideas without those scores. Give both the same chance to select their best idea. Then score their predictions on held-out cases.
 
-In one neighborhood trust test, the starting rule scored **0.129190**. Proposals written with feedback reached **0.126531**. Proposals written without interim scores reached **0.124373**. Lower is better. Both groups used the same development criterion to select their final models.
+This release documents the benchmark design and what happened when we ran it. The downloadable table contains results. Running a new system on these tasks also requires the evaluation software and access to the original datasets.
 
-## What we found
+## Where did the questions come from?
 
-| Comparison | Result | What limits the conclusion |
-|---|---|---|
-| Recursive versus fixed proposals on three historical tasks | Mean Brier gain of 0.013934 over the initial policy and 0.000574 over fixed proposals | The latter's conditional 98.75% reweighting range was −0.000506 to +0.001521. A shuffled schedule scored better on average. |
-| Earlier trust predictions scored on a later survey | Recursive search beat fixed proposals by 0.001851, including a positive margin after every single-country deletion | Only 78 of 128 groups could be matched. Ridge and shuffled search scored better. |
-| Four agent studies of trust and fertility | None met its full study-specific criterion | Some outcomes were reused. Matching the number of proposals leaves inference cost and generation variability uncontrolled. |
+Our reading notes covered 36 historical sources. We used three studies with measurable outcomes, replication materials and groups we could keep apart during testing. The authors supplied the research that inspired the tasks. We chose what to predict, how to translate each argument into variables and how to score a prediction.
 
-These results support a narrower claim than general success or failure of recursive self-improvement (RSI). An improvement over the starting rule can coexist with a loss to another search with the same proposal budget.
+![Of 36 sources, three became tests of protection against expropriation, recorded conflict and trust in neighbors.](benchmark.png)
 
-## Lessons from the research process
+- **Institutions.** From [Acemoglu, Johnson and Robinson](https://doi.org/10.1257/aer.91.5.1369), can settler mortality and settlement patterns predict which economies reached a given level of protection against expropriation?
+- **Borders.** From [Michalopoulos and Papaioannou](https://doi.org/10.1257/aer.20131311), can the partition of historical homelands help predict where conflict events were recorded?
+- **Trust.** From [Nunn and Wantchekon](https://doi.org/10.1257/aer.101.7.3221), can historical exposure to the slave trade and distance to the coast help predict trust in neighbors?
 
-- **Give the comparison group a real search.** Both groups can benefit from selection. Change which results the proposer sees and score the selected models on later outcomes.
-- **Count decisions a score can change.** In one procedure, four probes determined all six remaining proposals. Ten evaluations gave the policy one opportunity to reallocate the budget.
-- **Check the direction of the mechanism.** A shared nonnegative slope can force the prediction to rise when a historical feature increases. Better prediction alone cannot validate that direction.
+These are simplified predictive interpretations. We cannot infer which scholar was right from a ranking of model errors.
 
-Discussion and Appendices A–B cover the favorable exception, failed tests, a worked example with invented observations, and which results were already known to the project. The study uses simplified interpretations of published research. The source authors have not endorsed these representations. No independent review by historians is claimed.
+## What does one test case look like?
 
-## Using the table
+Take one country and one ancestry group in [Afrobarometer](https://www.afrobarometer.org/data/merged-data/). The question is whether at least half of respondents with valid answers report high trust in their neighbors. A model gives a probability before it sees their answers.
 
-Each CSV row contains a study, a test period, and two differences in mean Brier loss. The columns `start_minus_feedback` and `blind_minus_feedback` subtract the loss of the feedback arm from that of the named comparator. Positive values favor feedback. Multiply by 1,000 to recover Figure 2. The final row averages three decades using repeated sessions at one starting rule. Rows overlap. They cannot be treated as independent observations or used as fresh test cases.
+![In an invented group of 30, 18 people report high trust. A probability forecast of 70 percent earns a squared error of 0.09.](example.png)
 
-The table contains project-level comparisons only. See the paper for data sources, sample definitions and limitations. This release excludes code, third-party datasets, respondent records, prediction files and private research logs.
+The numbers above are invented. The real first survey supplied 18,792 valid answers across **128 groups in 16 countries**. In the original test, groups sharing the same ancestry were kept together when we held out examples. A separate test followed groups into later surveys.
+
+## What did the AI actually change?
+
+One proposal asked whether past trust was less informative in more urban communities. The agent could change which two variables interacted or the shape of their relationship. A statistical program fitted each proposal and compared it with the starting model.
+
+![Ten actual proposals for each of two agents. The feedback agent used the same two variables for its first seven proposals.](proposals.png)
+
+Each dot is a real proposal. Read each panel from left to right. The agent with scores used **seven of its ten attempts** to vary how earlier trust interacted with urban share. The other agent tried ten different pairs. We noticed this pattern after scoring. It suggests an explanation to test, without establishing why the agents behaved differently.
+
+## Which approach won?
+
+![In two later surveys, both methods improved on the starting model. The search without scores won Round 9 and the search with scores won Round 10.](results.png)
+
+Longer bars mean more improvement over the starting model. Each bar averages three sessions. In survey Round 9, the agent without scores did better. In Round 10, the agent with scores did better, but removing one country could reverse that advantage. The two surveys shared 61 groups.
+
+We also tested fertility decline with World Bank data, this time giving each agent the same ten pairs of variables. The effect of showing scores changed direction across decades. None of the four agent experiments met all its planned criteria.
+
+## What did we learn about recursive self-improvement?
+
+Writing a new prediction formula and rewriting the strategy that proposes formulas are different experiments. In the second experiment a small program could use its best search strategy so far to propose its successor.
+
+Across the three historical tasks, that program reduced mean prediction error by **0.013934** compared with its starting strategy. The advantage shrank to **0.000574** against fixed proposals. A shuffled order scored better. On 78 groups linked to a later trust survey, recursive search did beat fixed proposals after every single-country deletion. Ridge regression still did better.
+
+Our clearest lesson was to give the alternative method the same number of chances. A second lesson was to count how many decisions a score can actually change. In one search, the first four results already determined the remaining six proposals. Appendix C explains why.
+
+## Reading the results table
+
+Each row corresponds to one comparison in Figure 8. The first three fields identify the task, search design and test period. The last two fields subtract the feedback model's Brier loss from the starting loss (`start_minus_feedback`) or the loss of the same-budget search without scores (`blind_minus_feedback`). Positive values favor feedback. Multiply by 1,000 for the chart. The last row averages three decades. Rows overlap and cannot be counted as eight independent trials.
+
+The report details outcome reuse, uncertainty, data sources and limitations. The release excludes code, raw data, respondent records, per-group predictions and private logs. No independent historical expert review or endorsement from source authors is claimed.
 
 ## Authorship and AI use
 
