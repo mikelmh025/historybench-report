@@ -1,0 +1,6 @@
+model,protection_brier,events_brier,trust_brier,mean_brier
+Fitting rate alone,0.244770,0.197532,0.209296,0.217199
+Starting pair,0.212504,0.197532,0.209296,0.206444
+Rival pair,0.234727,0.143652,0.210746,0.196375
+Select one of four,0.214725,0.143652,0.206946,0.188441
+Fit separate weights,0.241967,0.138593,0.173544,0.184702
