@@ -34,6 +34,52 @@ This release documents the benchmark design and what happened when we ran it. Th
 
 The reward only measures prediction error. A system can improve its historical explanation without moving that number. The tasks and comparison rules can still be used to test a new way of revising models, provided the test outcomes are fresh.
 
+## How we built HistoryBench
+
+Our reading notes covered 36 historical sources. We used three studies with measurable outcomes, replication materials and groups we could keep apart during testing. The authors supplied the research that inspired the tasks. We chose what to predict, how to translate each argument into variables and how to score a prediction.
+
+![Of 36 sources, three became tests of protection against expropriation, recorded conflict and trust in neighbors.](benchmark.png)
+
+- **Institutions.** From [Acemoglu, Johnson and Robinson](https://doi.org/10.1257/aer.91.5.1369), can settler mortality and settlement patterns predict which economies reached a given level of protection against expropriation?
+- **Borders.** From [Michalopoulos and Papaioannou](https://doi.org/10.1257/aer.20131311), can the partition of historical homelands help predict where conflict events were recorded?
+- **Trust.** From [Nunn and Wantchekon](https://doi.org/10.1257/aer.101.7.3221), can historical exposure to the slave trade and distance to the coast help predict trust in neighbors?
+
+For each study we chose two starting inputs, a rival pair and two contextual inputs. We kept related cases together across six folds so that the same group could never appear on both sides of a split. This gave us three tasks for comparing search programs. We later used the trust groups to test agents across time, adding earlier trust as a seventh input.
+
+These are simplified predictive interpretations. We cannot infer which scholar was right from a ranking of model errors.
+
+## What does one test case look like?
+
+Take one country and one ancestry group in [Afrobarometer](https://www.afrobarometer.org/data/merged-data/). The question is whether at least half of respondents with valid answers report high trust in their neighbors. A model gives a probability before it sees their answers.
+
+![In an invented group of 30, 18 people report high trust. A probability forecast of 70 percent earns a squared error of 0.09.](example.png)
+
+The numbers above are invented. The real first survey supplied 18,792 valid answers across **128 groups in 16 countries**. In the original test, groups sharing the same ancestry were kept together when we held out examples. A separate test followed groups into later surveys.
+
+The threshold is our choice. If a model forecasts a 70% chance that the group will qualify, moving from 14 to 15 high-trust answers out of 30 cuts its squared error from 0.49 to 0.09. Moving from 15 to 30 changes nothing in the score. The distinction matters if you care about the depth of trust in the community.
+
+## What would a good revision look like?
+
+**Our conjecture.** An agent that notices errors in urban groups might suggest that earlier trust matters less there. It would predict the direction before fitting, check other countries and reconsider the idea if the evidence points the other way. We did not score this behavior.
+
+**Our test.** In the sequential trust experiment we asked for lower prediction error than both the starting model and a search with ten attempts and no interim scores, on both later surveys. The wins also had to survive removing any single country. That is a test of whether feedback helped forecasts travel to new cases. Two historical accounts that predict the same probabilities always tie.
+
+## What did the AI actually change?
+
+One proposal asked whether past trust was less informative in more urban communities. The agent could change which two variables interacted or the shape of their relationship. A statistical program fitted each proposal and compared it with the starting model.
+
+![Ten actual proposals for each of two agents. The feedback agent used the same two variables for its first seven proposals.](proposals.png)
+
+Each dot is a real proposal. Read each panel from left to right. The agent with scores used **seven of its ten attempts** to vary how earlier trust interacted with urban share. The other agent tried ten different pairs. We noticed this pattern after scoring. It suggests an explanation to test, without establishing why the agents behaved differently.
+
+## Which approach won?
+
+![In two later surveys, both methods improved on the starting model. The search without scores won Round 9 and the search with scores won Round 10.](results.png)
+
+Longer bars mean more improvement over the starting model. Each bar averages three sessions. In survey Round 9, the agent without scores did better. In Round 10, the agent with scores did better, but removing one country could reverse that advantage. The two surveys shared 61 groups.
+
+We also tested fertility decline with World Bank data, this time giving each agent the same ten pairs of variables. Which method performed better changed across decades.
+
 ## Try changing just one thing
 
 **Stop reading the search at proposal seven, then reveal proposal eight.** At seven, feedback leads on both later surveys. At eight, one ranking flips. The agents never see either later survey score.
@@ -55,42 +101,6 @@ A negative number means feedback increased error. These percentages compare aver
 
 The experiment specified ten proposals. We picked this illustration after inspecting the curves. The agents planned for ten attempts, so this replay cannot tell us how they would behave with a budget of seven. Choosing the best stopping point from the test answers would compromise the evaluation.
 
-## Where did the questions come from?
-
-Our reading notes covered 36 historical sources. We used three studies with measurable outcomes, replication materials and groups we could keep apart during testing. The authors supplied the research that inspired the tasks. We chose what to predict, how to translate each argument into variables and how to score a prediction.
-
-![Of 36 sources, three became tests of protection against expropriation, recorded conflict and trust in neighbors.](benchmark.png)
-
-- **Institutions.** From [Acemoglu, Johnson and Robinson](https://doi.org/10.1257/aer.91.5.1369), can settler mortality and settlement patterns predict which economies reached a given level of protection against expropriation?
-- **Borders.** From [Michalopoulos and Papaioannou](https://doi.org/10.1257/aer.20131311), can the partition of historical homelands help predict where conflict events were recorded?
-- **Trust.** From [Nunn and Wantchekon](https://doi.org/10.1257/aer.101.7.3221), can historical exposure to the slave trade and distance to the coast help predict trust in neighbors?
-
-These are simplified predictive interpretations. We cannot infer which scholar was right from a ranking of model errors.
-
-## What does one test case look like?
-
-Take one country and one ancestry group in [Afrobarometer](https://www.afrobarometer.org/data/merged-data/). The question is whether at least half of respondents with valid answers report high trust in their neighbors. A model gives a probability before it sees their answers.
-
-![In an invented group of 30, 18 people report high trust. A probability forecast of 70 percent earns a squared error of 0.09.](example.png)
-
-The numbers above are invented. The real first survey supplied 18,792 valid answers across **128 groups in 16 countries**. In the original test, groups sharing the same ancestry were kept together when we held out examples. A separate test followed groups into later surveys.
-
-## What did the AI actually change?
-
-One proposal asked whether past trust was less informative in more urban communities. The agent could change which two variables interacted or the shape of their relationship. A statistical program fitted each proposal and compared it with the starting model.
-
-![Ten actual proposals for each of two agents. The feedback agent used the same two variables for its first seven proposals.](proposals.png)
-
-Each dot is a real proposal. Read each panel from left to right. The agent with scores used **seven of its ten attempts** to vary how earlier trust interacted with urban share. The other agent tried ten different pairs. We noticed this pattern after scoring. It suggests an explanation to test, without establishing why the agents behaved differently.
-
-## Which approach won?
-
-![In two later surveys, both methods improved on the starting model. The search without scores won Round 9 and the search with scores won Round 10.](results.png)
-
-Longer bars mean more improvement over the starting model. Each bar averages three sessions. In survey Round 9, the agent without scores did better. In Round 10, the agent with scores did better, but removing one country could reverse that advantage. The two surveys shared 61 groups.
-
-We also tested fertility decline with World Bank data, this time giving each agent the same ten pairs of variables. Which method performed better changed across decades.
-
 ## What did we learn about recursive self-improvement?
 
 Writing a new prediction formula and rewriting the strategy that proposes formulas are different experiments. In the second experiment a small program could use its best search strategy so far to propose its successor.
@@ -100,6 +110,14 @@ Across the historical tasks the recursive program reduced mean forecast error by
 One exception is worth examining. On the 78 trust groups we could follow to a later survey, recursive search reduced error by 0.8% versus fixed proposals. Its lead survived every single-country deletion. Using each group's own earlier survey answers reduced error by 25.2% versus fixed proposals. That much larger advantage required access to a measurement the other systems did not have.
 
 Our clearest lesson was to give the alternative method the same number of chances. A second lesson was to count how many decisions a score can actually change. In one search, the first four results already determined the remaining six proposals. Appendix C explains why.
+
+## Where the feedback loop ends
+
+A formula could earn a better score while leaving the historical question unanswered. In the borders task, 167 of 192 recursive searches selected population and area alone. A shuffled order did so 170 times. The searches reused six folds and 32 orders per fold. This observation came after scoring. To learn whether partition contributes information beyond size, we would need to keep size in both models and vary access to partition.
+
+Agents saw earlier errors in the feedback condition, but each proposal added only one term to the original formula. They could not accumulate terms, collect missing evidence or change our target. The program could change how it searched, yet each strategy started its model search afresh. We kept test answers out of both loops deliberately.
+
+The restrictions may have limited what feedback could accomplish. It is also possible that the development scores were a poor guide to later outcomes, or that ordinary search was already enough. We cannot tell these explanations apart from the results here.
 
 ## A follow-up for your own agent
 
