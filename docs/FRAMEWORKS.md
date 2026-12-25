@@ -1,5 +1,7 @@
 # How we encoded 36 readings
 
+[Paper](../HistoryBench.pdf) · [BibTeX](../CITATION.bib)
+
 These are our simplified rules. Each makes one conditional prediction. The reading link gives the intellectual source. Other links identify materials we consulted for the example or an alternative interpretation. A case can be an analogy outside the original author’s study. Some sources are excerpts, abstracts or interviews. See the [reading notes](SOURCES.md) for scope.
 
 Read each triple as two premises followed by an exception. Y means yes, N means no and ? means unknown. A failed premise or a confirmed exception puts a case outside the rule. Otherwise missing evidence leaves it unresolved. Only Y Y N activates the proposed direction. We give the original coding throughout, with a later review noted under Trouillot.

@@ -1,5 +1,7 @@
 # Sources behind HistoryBench
 
+[Paper](../HistoryBench.pdf) · [BibTeX](../CITATION.bib)
+
 The 36 historical readings consist of one motivating book, three scored studies and 32 contextual readings. Notes identify the passages, abstracts or overviews actually used. Some titles are shortened or translated. The three scored tasks are project interpretations.
 
 ## Starting question

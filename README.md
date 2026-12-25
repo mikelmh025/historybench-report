@@ -2,7 +2,7 @@
 
 **What Survives When Historical Arguments Become Predictive Models?**
 
-Minghao Liu · December 2026 · Technical report
+Minghao Liu · December 2026 · Technical report · [BibTeX](CITATION.bib)
 
 [Read the paper](HistoryBench.pdf) · [Worked examples](docs/GUIDE.md) · [Task specification](docs/TASKS.md) · [36 readings](docs/FRAMEWORKS.md) · [Annotated sources](docs/SOURCES.md)
 
@@ -31,6 +31,36 @@ Open [the comparison table](data/comparisons.csv). Use the first three rows, one
 This release is a **pilot benchmark specification and aggregate record**. It supports arithmetic checks and inspection of the modeling decisions. Running a new system also requires an evaluator and separately authorized source data. The software, raw records, case predictions and private logs are excluded.
 
 [Browse all six tables](data/README.md) · [Hugging Face dataset](https://huggingface.co/datasets/mikelmh025/historybench-results)
+
+## Citation
+
+[Download both BibTeX entries](CITATION.bib)
+
+**Report** · Cite the research design, methods and findings.
+
+```bibtex
+@misc{liu2026historybench,
+  author       = {Liu, Minghao},
+  title        = {{HistoryBench}: What Survives When Historical Arguments Become Predictive Models?},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Technical report},
+  url          = {https://github.com/mikelmh025/historybench-report}
+}
+```
+
+**Dataset** · Cite the six aggregate tables if you reuse them. Cite the original studies separately when using their underlying data.
+
+```bibtex
+@misc{liu2026historybenchdata,
+  author       = {Liu, Minghao},
+  title        = {{HistoryBench} Aggregate Results},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Hugging Face dataset},
+  url          = {https://huggingface.co/datasets/mikelmh025/historybench-results}
+}
+```
 
 ## AI use
 

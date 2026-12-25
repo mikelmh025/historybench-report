@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the report for the methods and findings. If you reuse the aggregate tables, please also cite the dataset listed in CITATION.bib."
+type: dataset
+title: "HistoryBench Aggregate Results"
+authors:
+  - family-names: Liu
+    given-names: Minghao
+date-released: 2026-12-24
+url: "https://huggingface.co/datasets/mikelmh025/historybench-results"
+license: CC-BY-4.0
+preferred-citation:
+  type: report
+  title: "HistoryBench: What Survives When Historical Arguments Become Predictive Models?"
+  authors:
+    - family-names: Liu
+      given-names: Minghao
+  year: 2026
+  month: 12
+  url: "https://github.com/mikelmh025/historybench-report"

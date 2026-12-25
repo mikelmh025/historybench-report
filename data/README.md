@@ -1,6 +1,6 @@
 # HistoryBench data guide
 
-[Paper](../HistoryBench.pdf) · [Task specification](../docs/TASKS.md) · [Walkthrough](../docs/GUIDE.md)
+[Paper](../HistoryBench.pdf) · [Task specification](../docs/TASKS.md) · [Walkthrough](../docs/GUIDE.md) · [BibTeX](../CITATION.bib)
 
 All six tables are aggregate results. A Brier loss of 0.18 appears as 18.0 in the main tables. Lower is better. Gains use percentages relative to a comparator, with positive values favoring the revised method. A change in the predicted probability itself uses probability points. These units are different.
 
@@ -50,3 +50,16 @@ The role field distinguishes the four primary controls, the shuffled reference a
 Each row corresponds to one comparison in Figure 17. The first three fields identify the task, design and test period. Two columns report differences in Brier loss versus the start and the search without interim scores. The final columns give the loss without scores and the relative error reduction from feedback. The figure uses `feedback_gain_pct`, rounded to one decimal. The last row averages three decades. Rows overlap.
 
 The report discusses prior exposure to the outcomes and sources of uncertainty. This release excludes code, raw data, respondent records, group predictions and private logs. No independent historical expert review or endorsement from source authors is claimed.
+
+## Cite the aggregate tables
+
+```bibtex
+@misc{liu2026historybenchdata,
+  author       = {Liu, Minghao},
+  title        = {{HistoryBench} Aggregate Results},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Hugging Face dataset},
+  url          = {https://huggingface.co/datasets/mikelmh025/historybench-results}
+}
+```

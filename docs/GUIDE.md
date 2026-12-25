@@ -1,6 +1,6 @@
 # A guided reading of HistoryBench
 
-[Paper](../HistoryBench.pdf) · [Tasks](TASKS.md) · [Data guide](../data/README.md)
+[Paper](../HistoryBench.pdf) · [Tasks](TASKS.md) · [Data guide](../data/README.md) · [BibTeX](../CITATION.bib)
 
 ## 1. From a book to a rule
 

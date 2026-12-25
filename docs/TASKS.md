@@ -1,6 +1,6 @@
 # HistoryBench task guide
 
-[Paper](../HistoryBench.pdf) · [Historical readings](FRAMEWORKS.md) · [Source notes](SOURCES.md) · [Five reference models](../data/baselines.csv)
+[Paper](../HistoryBench.pdf) · [Historical readings](FRAMEWORKS.md) · [Source notes](SOURCES.md) · [Five reference models](../data/baselines.csv) · [BibTeX](../CITATION.bib)
 
 **The object being scored is a revision procedure.** Give it a starting model, inputs, development records and a proposal budget. It returns a model. Compare its forecasts with the observed answers for groups excluded from fitting and selection. The score cannot tell whether the procedure represented the historian faithfully.
 
