@@ -20,11 +20,11 @@ configs:
     path: trust-replay.csv
 ---
 
-# HistoryBench
+# HistoryBench: From Historical Arguments to Tests of Model Revision
 
-**If an AI gets ten chances to improve a prediction, does it help to show it the score after each try?**
+**An AI predicts trust more accurately after seeing an earlier survey. What did it learn about the history of trust?**
 
-Minghao Liu · December 2026 · [Read the paper](HistoryBench.pdf) · [Sources and reading notes](SOURCES.md) · **[Replay six searches in a spreadsheet](trust-replay.csv)** · [Eight comparisons](results.csv)
+Minghao Liu · December 2026 · [Read the paper](HistoryBench.pdf) · [36 frameworks and cases](FRAMEWORKS.md) · [Sources and reading notes](SOURCES.md) · **[Replay six searches in a spreadsheet](trust-replay.csv)** · [Eight comparisons](results.csv)
 
 HistoryBench is a set of historical prediction tasks for testing **how a model gets revised**. Give two systems the same starting model and the same number of attempts. Let one see how its ideas perform on earlier data. Let the other propose ideas without those scores. Give both the same chance to select their best idea. Then score their predictions on held-out cases.
 
@@ -36,7 +36,19 @@ The reward only measures prediction error. A system can improve its historical e
 
 ## How we built HistoryBench
 
-Our reading notes covered 36 historical sources. We used three studies with measurable outcomes, replication materials and groups we could keep apart during testing. The authors supplied the research that inspired the tasks. We chose what to predict, how to translate each argument into variables and how to score a prediction.
+We made [36 structured notes across 13 topics](FRAMEWORKS.md). Each pairs a reading with a case, two premises, an exception and a predicted direction. Ten initially gave a direction, 24 lacked evidence and two fell outside the rule. These are judgments of applicability. A later check changed one answer among 24 in eight selected cards.
+
+![Topics, historical examples and the original judgments on all 36 cards](topics.png)
+
+Take the promise of aid from Chu to Han. One rule asks if the aid will arrive. Another takes the failure of relief as a known fact and asks whether Han will join Qin against Chu. The same detail would give away the answer to the first question.
+
+![Two Qing fiscal examples and a hypothetical reimbursement demonstrate why missing evidence matters](decision.png)
+
+For provincial budgeting in Shanxi we asked if transfers were reliable, past spending was checked and the governor had lost authority over the funds. Our answers were yes, yes and no. In a separate Fujian case, we could not tell whether the province reimbursed a county. We left the rule unresolved.
+
+### Turning three studies into quantitative tests
+
+We used three studies with measurable outcomes, replication materials and groups we could keep apart during testing. The authors supplied the research that inspired the tasks. We chose what to predict, how to translate each argument into variables and how to score a prediction.
 
 ![Of 36 sources, three became tests of protection against expropriation, recorded conflict and trust in neighbors.](benchmark.png)
 
@@ -48,7 +60,13 @@ For each study we chose two starting inputs, a rival pair and two contextual inp
 
 These are simplified predictive interpretations. We cannot infer which scholar was right from a ranking of model errors.
 
-## What does one test case look like?
+### Which data belong to the case and which to the model?
+
+![Invented country and homeland intersection above three models that choose different inputs](encoding.png)
+
+For one part of a historical homeland, a protest or riot can make the event label equal to one. No recorded event gives zero. The dataset already contains this indicator. The six switches below the example are a separate record of which variables the model uses. The starting rule selects division by a border and neighboring division. The rival selects population and area. The third combines division with population. These are alternative forecasts of the same hidden answer.
+
+## What does one trust test case look like?
 
 Take one country and one ancestry group in [Afrobarometer](https://www.afrobarometer.org/data/merged-data/). The question is whether at least half of respondents with valid answers report high trust in their neighbors. A model gives a probability before it sees their answers.
 
@@ -129,7 +147,7 @@ Does seeing scores too early narrow exploration? Randomly assign sessions to imm
 
 **[Study summary](results.csv)** covers the four agent experiments.
 
-Each row corresponds to one comparison in Figure 8. The first three fields identify the task, design and test period. Two columns report differences in Brier loss versus the start and the search without interim scores. The final columns give the loss without scores and the relative error reduction from feedback. The figure uses `feedback_gain_pct`, rounded to one decimal. The last row averages three decades. Rows overlap.
+Each row corresponds to one comparison in Figure 11. The first three fields identify the task, design and test period. Two columns report differences in Brier loss versus the start and the search without interim scores. The final columns give the loss without scores and the relative error reduction from feedback. The figure uses `feedback_gain_pct`, rounded to one decimal. The last row averages three decades. Rows overlap.
 
 The report discusses prior exposure to the outcomes and sources of uncertainty. This release excludes code, raw data, respondent records, group predictions and private logs. No independent historical expert review or endorsement from source authors is claimed.
 
