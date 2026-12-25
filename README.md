@@ -111,9 +111,9 @@ Each row corresponds to one comparison in Figure 8. The first three fields ident
 
 The report discusses prior exposure to the outcomes and sources of uncertainty. This release excludes code, raw data, respondent records, group predictions and private logs. No independent historical expert review or endorsement from source authors is claimed.
 
-## Authorship and AI use
+## AI use
 
-Minghao Liu is the sole human author and takes responsibility for the report. He proposed the initial question, occasionally suggested directions when the research stalled, and decided when to bring the project to a close. **AI agents carried out most of the research**, including design, implementation, analysis, critical review, verification and writing. Liu estimates that AI systems performed **over 99% of the work**. This is his retrospective estimate without time tracking.
+AI agents designed the experiments, implemented the evaluation, analyzed and checked the results, developed counterexamples and drafted the paper. The author proposed the initial question, offered occasional guidance when the research stalled and decided when to conclude. He estimates that AI agents performed more than 99% of the work. This is a retrospective estimate without time tracking.
 
 ## License
 
